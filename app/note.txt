@@ -1,0 +1,21 @@
+php artisan migrate:fresh --seed : xóa mirgrate và 
+chạy lạy và fake dữ liệu
+
+
+* factory 
+php artisan make:factory GroupFactory
+
+* hasPost()
+cú pháp: has_Tên bảng
+
+ 1 Group sẽ có nhiều user 
+ B1: vào seed thêm has_Tên bảng
+ B2: vào model thiết lập quan hệ 
+ Vào model Group
+ public function Users(){
+    return $this->hasMany(User::class)
+ }
+ B3: 
+php artisan db:seed -- class GroupSeeder
+php artisan migrate:fresh
+-> search nghiên cứu Factory Relation ship
